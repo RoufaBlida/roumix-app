@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Roumix</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* GitHub Pages shows this file for every address that does not exist. One such address is the owner's visitor board: only a
+   fingerprint of it is written here, so the address can't be read from this public file. The key that reads the numbers is
+   encrypted with that address, his name and his password; without all three this file is of no use. */
+:root{--night:#10151b;--metal:#1b232c;--raised:#2b3641;--ink:#f2f5f8;--soft:#b3bdc8;--lime:#b8f23a;--blue:#3fb0ff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:22px;font-weight:600}h2{font-size:18px;font-weight:600;margin-bottom:12px}
+.soft{color:var(--soft)}a{color:var(--blue)}
+header,main{padding-inline:max(18px,calc((100% - 1240px)/2))}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:14px}
+header img{width:38px;height:38px}header h1{margin-inline-end:auto}
+button{font:inherit;font-weight:500;color:var(--soft);background:none;border:0;min-height:44px;padding:0 16px;border-radius:22px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pick{display:flex;background:var(--metal);border-radius:22px;width:fit-content}.pick [aria-pressed=true]{background:var(--blue);color:var(--night);font-weight:600}
+main{padding-block:12px 60px}
+#ask,#lost{max-width:400px;margin:8vh auto 20px}#ask form{display:grid;gap:14px;margin-top:18px}label{display:grid;gap:4px}input{width:100%;font:inherit;color:var(--ink);background:var(--metal);border:1px solid #465462;border-radius:12px;padding:0 14px;height:48px}
+.go{background:var(--lime);color:var(--night);font-weight:600}
+#note{min-height:26px;margin-bottom:8px;font-size:15px}#ask:not([hidden])~#note{max-width:400px;margin-inline:auto}#lock{overflow-wrap:anywhere;direction:ltr;user-select:all;font-size:14px}#note.bad{color:#ff8a72}
+b,strong{font-weight:600}.v{color:var(--blue)}.d{color:var(--lime)}
+.flag{display:block;width:var(--f,40px);aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--f,40px)/8);background:var(--raised);box-shadow:0 0 0 1px #ffffff26}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:8px 28px;align-items:center}
+#map{position:relative;direction:ltr}#map svg{display:block;width:100%;height:auto;overflow:visible}
+#land path{fill:none;stroke:#34414e;stroke-width:4.6;stroke-linecap:round;transition:stroke .3s}#land .on{stroke:color-mix(in srgb,var(--blue) var(--s),#2f5674);cursor:pointer}#land .now{stroke:var(--lime)}
+#wires{position:absolute;inset:0;pointer-events:none}#wires line{stroke:#dfe6ec;stroke-width:1.5}#wires circle{fill:var(--ink)}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;min-height:36px;padding:3px 12px 3px 5px;background:#10151be8;border:1.5px solid #536170;border-radius:18px;color:var(--ink);line-height:1}
+.pin .flag{width:28px;height:28px;border-radius:50%}.pin[aria-pressed=true]{border-color:var(--lime)}
+#one{display:grid;justify-items:center;text-align:center;gap:4px}#one .flag{--f:132px;margin-bottom:8px}#one h2{font-size:26px;margin:0}
+#one dl{display:grid;grid-template-columns:repeat(3,auto);gap:0 22px;margin:8px 0 0}#one dl div{display:flex;flex-direction:column-reverse}dt{color:var(--soft);font-size:15px}dd{margin:0;font-size:30px;font-weight:600;line-height:1.3}
+#top{display:flex;flex-wrap:wrap;gap:14px 56px;align-items:flex-end;margin-top:14px;padding-top:20px;border-top:1px solid #2b3641}
+#top b{display:block;font-size:clamp(38px,5.4vw,60px);line-height:1.1}#top small{display:block;font-size:14px;color:var(--soft)}
+#graph{flex:1 1 380px}#chart{display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:1px solid #465462;direction:ltr}
+#chart div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px}
+#chart i{flex:0 1 14px;border-radius:3px 3px 0 0;background:var(--blue)}#chart i+i{background:var(--lime)}
+#chart div:hover,#chart div:focus{background:var(--metal);outline:none}
+#ends{display:flex;justify-content:space-between;direction:ltr;font-size:14px}#say{min-height:26px;font-size:14px}
+.part{margin-top:52px}.part>h2,.head h2{font-size:24px;margin:0 0 12px}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.head h2{margin:0}
+#rank{list-style:none;margin:0;padding:0}
+#rank button{display:grid;grid-template-columns:34px 66px 150px minmax(60px,1fr) 78px 78px 62px;gap:18px;align-items:center;width:100%;padding:12px 10px;border-radius:14px;color:var(--ink);text-align:start;font-weight:400}
+#rank li+li{border-top:1px solid #222c36}#rank button:hover,#rank [aria-pressed=true]{background:var(--metal)}
+#rank .flag{--f:66px}#rank .no{font-size:24px;font-weight:600;color:var(--soft)}#rank .name{font-size:19px;font-weight:600}
+.bar{height:16px;border-radius:8px;overflow:hidden;width:var(--w);min-width:8px;background:var(--blue)}.bar i{display:block;height:100%;width:var(--d);background:var(--lime)}
+.n{text-align:center;line-height:1.3}.n b{display:block;font-size:21px}.n span{font-size:14px;color:var(--soft)}
+.ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;background:radial-gradient(closest-side,var(--night) 80%,#0000 82%),conic-gradient(var(--lime) var(--p),#3a4652 0)}
+.more{border:1px solid #465462;margin-top:12px}
+#log details{border-top:1px solid #222c36}#log summary{display:grid;grid-template-columns:44px minmax(130px,1.1fr) minmax(130px,1fr) minmax(140px,1.2fr) minmax(110px,1.1fr) 92px;gap:16px;align-items:center;padding:11px 10px;cursor:pointer;list-style:none;border-radius:12px}
+#log summary::-webkit-details-marker{display:none}#log summary:hover,#log [open] summary{background:var(--metal)}#log summary:focus-visible{outline:3px solid var(--blue)}
+#log .flag{--f:44px}#log summary>span{overflow-wrap:anywhere;line-height:1.45}#log small{display:block;color:var(--soft);font-size:14px}
+.got{justify-self:end;background:var(--lime);color:var(--night);font-weight:600;font-size:14px;padding:3px 12px;border-radius:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;padding:14px 70px 22px 10px}.steps ol{margin:0;padding-inline-start:20px}.steps dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0}.steps dd{font-size:16px;font-weight:400;line-height:1.6}
+.steps .d{color:var(--lime)}#setup{max-width:62ch;padding:20px;border-radius:16px;background:var(--metal)}#setup p{margin-bottom:12px}
+#lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:36px 44px;margin-top:52px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:5px 0}.row span:first-child{overflow-wrap:anywhere}
+.row i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--raised);overflow:hidden}.row i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--blue));border-radius:3px}
+footer{margin-top:44px;font-size:14px;max-width:75ch}
+@media(max-width:900px){#hero{grid-template-columns:minmax(0,1fr)}#one{grid-template-columns:auto 1fr;justify-items:start;text-align:start;column-gap:16px}#one .flag{--f:84px;grid-row:1/3;margin:0}#one dl{gap:0 24px;margin:0}
+#rank button{grid-template-columns:22px 48px minmax(0,1fr) auto 52px;gap:4px 12px}#rank .flag{--f:48px;grid-row:1/3;grid-column:2}#rank .no{grid-row:1/3;font-size:19px}#rank .name{grid-column:3;font-size:17px}#rank .bar{grid-row:2;grid-column:3;height:10px}#rank .n{grid-column:4;grid-row:1;display:flex;gap:5px;align-items:baseline;text-align:start}#rank .n b{font-size:17px}#rank .n+.n{grid-row:2}#rank .ring{grid-column:5;grid-row:1/3;width:50px;height:50px;font-size:14px}
+#log summary{grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px}#log .flag{grid-row:1/3}#log summary>span:nth-child(n+4):not(.got){display:none}#log summary>span:nth-child(3){grid-column:2}.got{grid-column:3;grid-row:1/3}.steps{padding-inline:10px}
+#days button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/logo.svg" alt=""><h1 id="name">Roumix</h1>
+  <div id="days" class="pick" role="group" aria-label="المدة" hidden><button data-d="1">اليوم</button><button data-d="7">7 أيام</button><button data-d="30">30 يوم</button><button data-d="365">سنة</button></div>
+</header>
+<main>
+  <section id="lost">
+    <h2>الصفحة غير موجودة</h2><p lang="en" dir="ltr">Page not found</p><p lang="fr" dir="ltr">Page introuvable</p>
+    <p><a href="/">roumix.com</a></p>
+  </section>
+  <section id="ask" hidden>
+    <h2 id="askhead">دخول اللوحة</h2>
+    <p id="first" class="soft" hidden>أول مرة بس: اختر اسم وكلمة مرور، والصق المفتاح من <a href="https://roumix.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter</a>.</p>
+    <form id="form">
+      <label>الاسم<input id="user" name="username" autocomplete="username" autocapitalize="none" dir="ltr" required></label>
+      <label>كلمة المرور<input id="pass" name="password" type="password" autocomplete="current-password" dir="ltr" required></label>
+      <label id="keyrow" hidden>المفتاح<input id="key" type="password" autocomplete="off" dir="ltr"></label>
+      <button class="go" id="enter">ادخل</button>
+    </form>
+  </section>
+  <p id="note" class="soft" role="status"></p>
+  <section id="board" hidden>
+    <div id="hero">
+      <div id="map"><svg viewBox="0 0 1000 466" role="img" aria-label="خريطة الزوار"><g id="land"></g></svg><svg id="wires" aria-hidden="true"></svg></div>
+      <div id="one" aria-live="polite"></div>
+    </div>
+    <div id="top">
+      <div><b id="visits" class="v">0</b>زيارة<small id="visits-was"></small></div><div><b id="downs" class="d">0</b>تحميل<small id="downs-was"></small></div><div><b id="rate">0%</b>من الزيارات حمّلت<small id="rate-was"></small></div>
+      <div id="graph"><div id="chart"></div><div id="ends" class="soft"></div><p id="say" class="soft"></p></div>
+    </div>
+    <section class="part"><h2>ترتيب الدول</h2><ol id="rank"></ol><button class="more" id="all" hidden>كل الدول</button></section>
+    <section class="part">
+      <div class="head"><h2>سجل الزيارات</h2><div class="pick" id="only" role="group" aria-label="اعرض" hidden><button data-o="" aria-pressed="true">الكل</button><button data-o="got" aria-pressed="false">اللي حمّلوا</button></div></div>
+      <p id="logsay" class="soft"></p>
+      <div id="setup" hidden><p>السجل يحتاج مفتاح جديد من GoatCounter عليه صلاحيتين: Read statistics و Export. بعدها تدخل اسمك وكلمة مرورك والمفتاح مرة وحدة.</p><button class="go" id="newkey">حط المفتاح الجديد</button></div>
+      <div id="log"></div><button class="more" id="older" hidden>زيارات أكثر</button>
+    </section>
+    <div id="lists"></div>
+    <footer class="soft">العدّاد ما يعرف أسماء الزوار ولا يعطينا عناوينهم (IP). التحميل يعني ضغط زر التحميل. اللي عنده مانع إعلانات ممكن ما ينحسب، فالأرقام أقل من الحقيقة شوي. زياراتك أنت من هذا المتصفح ما تنحسب.<br><button id="again">حدّث الأرقام</button><button id="out">خروج</button>
+      <span id="share" hidden><br>عشان تدخل من أجهزتك الثانية بعد، لازم ينحفظ هذا القفل في الموقع. هو مشفّر وما يفيد أحد غيرك:<br><code id="lock"></code></span></footer>
+  </section>
+</main>
+<script>
+{
+const API = 'https://roumix.goatcounter.com/api/v0/';
+const $ = id => document.getElementById(id), num = n => n.toLocaleString('en');
+const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+// Made once in the owner's browser (salt.iv.encrypted key); empty until then
+const BOX = 'Peh2LnwTJl3hBZrA2YdrEg==.r09r0uuP21r8Odn4.5iIPk5DVQ5zhXyHEw5+GZJhe72ic05OAEYbEftNZTI1YZMGI4AFko5U87CIYpddz8Rc6mXTgYAPTZwCJdy11liY=';
+const HOME = '6a811e2ec928b16c6111a6e613a207fe2d83e2a420d28796d725f79839e7f8b4';
+let key = null, days = +store('roumix-stats-days') || 7, turn = 0, shown = 0;
+const SHORT = {SA: 'السعودية', AE: 'الإمارات', US: 'أمريكا', GB: 'بريطانيا', PS: 'فلسطين', HK: 'هونغ كونغ', MO: 'ماكاو'};
+const country = (id, or) => { if (SHORT[id]) return SHORT[id]; try { return new Intl.DisplayNames('ar', {type: 'region'}).of(id) || or; } catch { return or; } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// The service allows four requests a second, and the browser sends two for each question: its own, then ours. When the browser's
+// own is refused, the question fails as if there were no connection. So: one question at a time, spaced, and several tries.
+let line = Promise.resolve(), late = 0;
+const slot = () => line = line.then(async () => { await wait(Math.max(0, late - Date.now())); late = Date.now() + 650; });
+async function get(what, q, mine, post) {   // post: ask for a new export instead of reading
+  for (let i = 0; ; i++) {
+    await slot();
+    if (mine !== turn) throw new Error('old');
+    let r;
+    try { r = await fetch(API + what + (post ? '' : '?' + new URLSearchParams(q)), {method: post ? 'POST' : 'GET', body: post ? JSON.stringify(q) : null, headers: {Authorization: 'Bearer ' + key, 'Content-Type': 'application/json'}, signal: AbortSignal.timeout(15000)}); }
+    catch (e) { if (i < 4) { await wait(1000 + i * 700); continue; } throw e; }
+    if (post && r.status === 429) throw Object.assign(new Error('busy'), {status: 429});   // one an hour
+    if ((r.status === 429 || r.status >= 500) && i < 4) { await wait(1000 + i * 700); continue; }
+    if (!r.ok) throw Object.assign(new Error(r.status), {status: r.status});
+    return r.headers.get('content-type')?.includes('gzip') ? r.blob() : r.status === 202 && !post ? null : r.json();
+  }
+}
+function note(text, bad) { $('note').textContent = text; $('note').className = bad ? 'bad' : 'soft'; }
+
+function list(title, rows, color) {
+  const box = document.createElement('section'), h = document.createElement('h2');
+  h.textContent = title; box.append(h);
+  const all = rows.reduce((s, r) => s + r.count, 0), most = Math.max(1, ...rows.map(r => r.count));
+  if (!all) { const p = document.createElement('p'); p.className = 'soft'; p.textContent = 'لا يوجد شي بعد'; box.append(p); }
+  for (const r of rows.filter(r => r.count)) {
+    const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span'), i = document.createElement('i');
+    d.className = 'row'; a.append(Object.assign(document.createElement('bdi'), {textContent: r.name === '(unknown)' ? 'غير معروف' : r.name.replace(/^https?:\/\/(www\.)?/, '')})); b.textContent = num(r.count);
+    i.style.setProperty('--w', r.count / most * 100 + '%'); if (color) i.style.setProperty('--c', color);
+    d.append(a, b, i); box.append(d);
+  }
+  $('lists').append(box);
+}
+
+// ---------- Countries: the map, the one that is chosen, and the ranking ----------
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const flag = id => { const i = el('img', {className: 'flag', alt: '', loading: 'lazy'}); if (/^[A-Z]{2}$/.test(id)) i.src = `/img/flags/${id.toLowerCase()}.svg`; i.onerror = () => i.removeAttribute('src'); return i; };
+const pct = (d, v) => v ? Math.min(100, Math.round(d / v * 100)) : d ? 100 : 0;
+let world = null, lands = [], chosen = null, allLands = false;
+async function drawWorld() {
+  if (world) return;
+  world = await (await fetch('/img/world.json')).json();
+  for (const [id, [, , d]] of Object.entries(world.c)) {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d); p.dataset.c = id; $('land').append(p);
+  }
+}
+function countries() {
+  const most = Math.max(1, ...lands.map(l => l.v)), by = new Map(lands.map(l => [l.id, l]));
+  if (!by.has(chosen)) chosen = lands[0]?.id ?? null;
+  for (const p of $('land').children) {
+    const l = by.get(p.dataset.c); p.classList.toggle('on', !!l); p.classList.toggle('now', !!l && l.id === chosen);
+    if (l) p.style.setProperty('--s', 35 + 65 * Math.sqrt(l.v / most) + '%');
+  }
+  pins();
+  const one = by.get(chosen);
+  $('one').replaceChildren(...one ? [flag(one.id), el('h2', {textContent: one.name}), el('dl', {}, ...[['زيارة', num(one.v), 'v'], ['تحميل', num(one.d), 'd'], ['حمّلوا', pct(one.d, one.v) + '%', '']].map(([k, n, c]) => el('div', {}, el('dt', {textContent: k}), el('dd', {textContent: n, className: c}))))] : [el('p', {className: 'soft', textContent: 'أول ما يدخل أحد، تنوّر دولته هنا.'})]);
+  $('rank').replaceChildren(...lands.slice(0, allLands ? 300 : 8).map((l, i) => {
+    const bar = el('span', {className: 'bar'}, el('i')), ring = el('span', {className: 'ring', textContent: pct(l.d, l.v) + '%', title: 'نسبة التحميل'});
+    bar.style.setProperty('--w', l.v / most * 100 + '%'); bar.firstChild.style.setProperty('--d', pct(l.d, l.v) + '%'); ring.style.setProperty('--p', pct(l.d, l.v) + '%');
+    const n = (x, word, c) => el('span', {className: 'n'}, el('b', {textContent: num(x), className: c}), el('span', {textContent: word}));
+    const b = el('button', {}, el('span', {className: 'no', textContent: i + 1}), flag(l.id), el('span', {className: 'name', textContent: l.name}), bar, n(l.v, 'زيارة', 'v'), n(l.d, 'تحميل', 'd'), ring);
+    b.dataset.c = l.id; b.setAttribute('aria-pressed', l.id === chosen); return el('li', {}, b);
+  }));
+  $('all').hidden = lands.length <= 8; $('all').textContent = allLands ? 'أول 8 دول' : `كل الدول (${lands.length})`;
+}
+/** Labels of the busiest countries, pushed apart where neighbours would cover each other, with a line to the country. */
+function pins() {
+  const map = $('map'), W = map.clientWidth, H = map.clientHeight; map.querySelectorAll('.pin').forEach(p => p.remove()); $('wires').replaceChildren();
+  if (!world || !W) return;
+  const small = W < 600, k = W / world.w, top = lands.filter(l => world.c[l.id]).slice(0, small ? 5 : 8), now = lands.find(l => l.id === chosen);
+  if (now && world.c[now.id] && !top.includes(now)) top.push(now);
+  const mid = [0, 1].map(n => top.reduce((s, l) => s + world.c[l.id][n], 0) / (top.length || 1));
+  const all = top.map((l, i) => {
+    const e = el('button', {className: 'pin', title: l.name}, flag(l.id), el('b', {textContent: num(l.v)})); e.dataset.c = l.id; e.setAttribute('aria-pressed', l.id === chosen); e.setAttribute('aria-label', `${l.name}: ${num(l.v)} زيارة`); map.append(e);
+    const ax = world.c[l.id][0] * k, ay = world.c[l.id][1] * k, turn = (i ? Math.atan2(world.c[l.id][1] - mid[1], world.c[l.id][0] - mid[0]) : 1.3), out = small ? 34 : 74;   // away from the crowd
+    return {e, ax, ay, w: e.offsetWidth, h: e.offsetHeight, x: ax + Math.cos(turn) * out, y: ay + Math.sin(turn) * out};
+  });
+  for (let step = 0; step < 400; step++) {
+    for (const a of all) {
+      a.x += (a.ax - a.x) * .002; a.y += (a.ay - a.y) * .002;
+      for (const b of all) {
+        if (a !== b) { const ox = (a.w + b.w) / 2 + 6 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 5 - Math.abs(a.y - b.y); if (ox > 0 && oy > 0) { if (oy < ox * .8) { const s = a.y < b.y || a.y === b.y && all.indexOf(a) < all.indexOf(b) ? -1 : 1; a.y += s * oy / 2; b.y -= s * oy / 2; } else { const s = a.x < b.x ? -1 : 1; a.x += s * ox / 2; b.x -= s * ox / 2; } } }
+        const dx = a.x - b.ax, dy = a.y - b.ay, ox = a.w / 2 + 7 - Math.abs(dx), oy = a.h / 2 + 7 - Math.abs(dy);   // and off the dots they point at
+        if (ox > 0 && oy > 0) a.y += (dy < 0 ? -1 : 1) * Math.min(oy, 3);
+      }
+      a.x = Math.min(W - a.w / 2, Math.max(a.w / 2, a.x)); a.y = Math.min(H - a.h / 2, Math.max(a.h / 2, a.y));
+    }
+  }
+  $('wires').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  for (const a of all) {
+    a.e.style.left = a.x - a.w / 2 + 'px'; a.e.style.top = a.y - a.h / 2 + 'px';
+    for (const [t, q] of [['line', {x1: a.ax, y1: a.ay, x2: a.x, y2: a.y}], ['circle', {cx: a.ax, cy: a.ay, r: 3.5}]]) { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const x in q) n.setAttribute(x, q[x]); $('wires').append(n); }
+  }
+}
+
+// ---------- Every visit, one by one (GoatCounter's export; one new export an hour) ----------
+let visits = [], span = [0, 0], only = '', seen = 25, logAt = 0;
+const HOUR = 3600e3;
+function csv(t) {
+  const rows = [[]]; let i = 0;
+  while (i < t.length) {
+    let v = '';
+    if (t[i] === '"') { for (i++; ; i++) { if (t[i] !== '"') { if (i >= t.length) break; v += t[i]; } else if (t[i + 1] === '"') { v += '"'; i++; } else { i++; break; } } }
+    else { const j = i; while (i < t.length && t[i] !== ',' && t[i] !== '\n') i++; v = t.slice(j, i).replace(/\r$/, ''); }
+    rows.at(-1).push(v);
+    if (t[i] === ',') { i++; if (i >= t.length || t[i] === '\n') rows.at(-1).push(''); }
+    if (t[i] === '\n') { i++; if (i < t.length) rows.push([]); }
+  }
+  return rows;
+}
+const kind = (system, width) => /windows|mac|linux|chrome ?os|bsd/i.test(system) ? 'كمبيوتر' : /ios|android/i.test(system) ? width >= 960 ? 'تابلت أو تلفاز' : width >= 700 ? 'تابلت' : 'جوال' : 'غير معروف';
+const place = path => path.startsWith('/ar') ? 'الصفحة العربية' : path.startsWith('/en') ? 'الصفحة الإنجليزية' : path.startsWith('/fr') ? 'الصفحة الفرنسية' : path.startsWith('/privacy') ? 'صفحة الخصوصية' : path;
+function group(rows) {
+  const by = new Map();
+  for (const [path, , event, , browser, system, session, , ref, , size, where, , date] of rows.slice(1)) {
+    if (!date) continue;
+    const at = Date.parse(date), width = +size.split(',')[0] || 0, id = /^0*$/.test(session) ? by.size + '-' : session;
+    let v = by.get(id); if (!v) by.set(id, v = {steps: [], ref: '', from: at});
+    v.steps.push({at, event: event === 'true' || event === '1', path});
+    v.browser = browser.trim() || v.browser; v.system = system.trim() || v.system; v.width = width || v.width; v.where = where || v.where;
+    if (ref && !v.ref) v.ref = ref;
+  }
+  return [...by.values()].map(v => { v.steps.sort((a, b) => a.at - b.at); v.from = v.steps[0].at; v.to = v.steps.at(-1).at; v.got = v.steps.some(s => s.event && s.path.startsWith('download-')); return v; }).sort((a, b) => b.from - a.from);
+}
+async function loadLog(mine) {
+  $('setup').hidden = true;
+  let last = null; try { last = JSON.parse(store('roumix-export')); } catch {}
+  try {
+    if (!last || Date.now() - last.at > HOUR + 60e3) {
+      if (!visits.length) $('logsay').textContent = 'أجيب السجل...';
+      try { const e = await get('export', {format: 'csv'}, mine, true); last = {id: e.id, at: Date.now()}; store('roumix-export', JSON.stringify(last)); logAt = 0; }
+      catch (e) { if (e.status !== 429 || !last || Date.now() - last.at > 23 * HOUR) throw e; }
+    }
+    if (logAt === last.at) { drawLog(); return; }
+    let file = null;
+    for (let i = 0; i < 12 && !file; i++) { file = await get(`export/${last.id}/download`, {}, mine); if (!file) await wait(1500); }
+    if (!file) throw new Error('slow');
+    const rows = csv(await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text());
+    if (mine !== turn) return;
+    visits = group(rows); logAt = last.at; drawLog();
+  } catch (e) {
+    if (mine !== turn) return;
+    if (e.status === 401 || e.status === 403) { $('setup').hidden = false; $('logsay').textContent = ''; $('only').hidden = true; }
+    else { if (e.status === 400 || e.status === 404) store('roumix-export', null); $('logsay').textContent = visits.length ? 'ما قدرت أحدّث السجل الحين، هذا آخر سجل عندي.' : e.status === 429 ? 'العدّاد يعطي السجل مرة كل ساعة، وانطلب قبل شوي من جهاز ثاني. جرّب بعد ساعة.' : 'ما قدرت أجيب السجل الحين. اضغط حدّث الأرقام بعد شوي.'; }
+  }
+}
+const clock = t => new Date(t).toLocaleTimeString('ar', {hour: 'numeric', minute: '2-digit', numberingSystem: 'latn'});
+function dayName(t) {
+  const a = new Date(t), b = new Date(), days = Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+  return days === 0 ? 'اليوم' : days === 1 ? 'أمس' : a.toLocaleDateString('ar', {weekday: 'long', day: 'numeric', month: 'long', numberingSystem: 'latn', calendar: 'gregory'});
+}
+const stay = ms => ms < 60e3 ? ms < 1000 ? 'ضغطة وحدة' : Math.round(ms / 1000) + ' ثانية' : Math.round(ms / 60e3) + ' دقيقة';
+const site = r => r ? r.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : 'رابط مباشر أو غير معروف';
+function drawLog() {
+  const here = visits.filter(v => v.from >= span[0] && v.from <= span[1]), show = here.filter(v => !only || v.got);
+  $('only').hidden = !here.length;
+  $('logsay').textContent = here.length ? `${num(show.length)} زيارة، الأحدث أول. اضغط على أي زيارة وتشوف تفاصيلها. آخر سجل ${clock(logAt)}، ويتجدد كل ساعة.` : 'ما فيه زيارات مسجّلة في هذي المدة. السجل يبدأ من يوم تشغيله، والزيارات اللي قبله ما تطلع فيه.';
+  $('log').replaceChildren(...show.slice(0, seen).map(v => {
+    const c = (v.where || '').slice(0, 2), land = c ? country(c, c) : 'بلد غير معروف', dev = kind(v.system || '', v.width);
+    const two = (a, b, ltr) => el('span', {}, el('bdi', {textContent: a}), el('small', {}, el('bdi', {textContent: b})));
+    const row = el('summary', {}, flag(c), two(land, `${dayName(v.from)}، ${clock(v.from)}`), two(dev, v.system || 'نظام غير معروف'), two(v.browser || 'متصفح غير معروف', v.width ? `عرض الشاشة ${v.width}` : ''), two(site(v.ref), 'المصدر'), v.got ? el('span', {className: 'got', textContent: 'حمّل'}) : '');
+    const pairs = [['البلد', land + (v.where?.length > 2 ? ` (${v.where})` : '')], ['الوقت', `${dayName(v.from)}، ${clock(v.from)}`], ['من أول لآخر ضغطة', stay(v.to - v.from)], ['الجهاز', dev], ['النظام', v.system || 'غير معروف'], ['المتصفح', v.browser || 'غير معروف'], ['عرض الشاشة', v.width ? v.width + ' بكسل' : 'غير معروف'], ['من وين جا', site(v.ref)]];
+    const more = el('div', {className: 'steps'}, el('dl', {}, ...pairs.flatMap(([k, x]) => [el('dt', {textContent: k}), el('dd', {}, el('bdi', {textContent: x}))])),
+      el('ol', {}, ...v.steps.map(s => el('li', {className: s.event ? 'd' : ''}, `${clock(s.at)}: `, el('bdi', {textContent: s.event ? s.path.startsWith('download-') ? 'ضغط تحميل الإصدار ' + s.path.slice(9) : s.path === 'support' ? 'ضغط ادعم Roumix' : s.path : 'فتح ' + place(s.path)})))));
+    return el('details', {}, row, more);
+  }));
+  $('older').hidden = show.length <= seen;
+}
+
+function chart(pages, downs) {
+  // One column per hour, day or month
+  const sum = (set, pick) => { const m = new Map(); for (const h of set) for (const s of h.stats || []) for (const [k, n] of pick(s)) m.set(k, (m.get(k) || 0) + n); return m; };
+  const pick = days === 1 ? s => s.hourly.map((n, h) => [h + ':00', n]) : days > 60 ? s => [[s.day.slice(0, 7), s.daily]] : s => [[s.day, s.daily]];
+  const v = sum(pages, pick), d = sum(downs, pick), keys = [];
+  if (days === 1) for (let h = 0; h < 24; h++) keys.push(h + ':00');
+  else if (days > 60) { const t = new Date(); for (let i = 11; i >= 0; i--) keys.push(day(new Date(t.getFullYear(), t.getMonth() - i, 1)).slice(0, 7)); }
+  else { const t = new Date(); for (let i = days - 1; i >= 0; i--) keys.push(day(new Date(t.getFullYear(), t.getMonth(), t.getDate() - i))); }
+  const most = Math.max(1, ...v.values(), ...d.values());
+  $('chart').replaceChildren(...keys.map(k => {
+    const c = document.createElement('div'), text = `${k}: ${num(v.get(k) || 0)} زيارة، ${num(d.get(k) || 0)} تحميل`;
+    c.tabIndex = 0; c.setAttribute('aria-label', text); c.title = text;
+    for (const m of [v, d]) { const i = document.createElement('i'); i.style.height = (m.get(k) || 0) / most * 100 + '%'; c.append(i); }
+    c.onpointerenter = c.onfocus = c.onclick = () => { $('say').textContent = text; };
+    return c;
+  }));
+  $('ends').replaceChildren(...[keys[0], keys.at(-1)].map(t => { const s = document.createElement('span'); s.textContent = t; return s; }));
+  $('say').textContent = 'الأزرق زيارات، والأخضر تحميلات. اضغط على أي عمود وتشوف رقمه.';
+}
+const day = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+async function load() {
+  const mine = ++turn, t = new Date(); if (days !== shown) { $('lists').replaceChildren(); seen = 25; } shown = days;
+  document.querySelectorAll('#days button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === days));
+  $('ask').hidden = !!key; $('days').hidden = !key;
+  if (!key) { $('board').hidden = true; $('user').focus(); return; }
+  note('أجيب الأرقام...');
+  const from = days > 60 ? new Date(t.getFullYear(), t.getMonth() - 11, 1) : new Date(t.getFullYear(), t.getMonth(), t.getDate() - days + 1);
+  const to = new Date(t); to.setHours(t.getHours() + 1, 0, 0, 0);
+  const q = {start: from.toISOString(), end: to.toISOString()}; span = [+from, +to];
+  try {
+    const {hits} = await get('stats/hits', {...q, limit: 100}, mine);
+    if (mine !== turn) return;
+    const split = hits => [hits.filter(h => !h.event), hits.filter(h => h.event && h.path.startsWith('download-'))];
+    const [pages, downs] = split(hits), count = set => set.reduce((s, h) => s + h.count, 0), ids = set => set.map(h => h.path_id).join(',');
+    const v = count(pages), d = count(downs);
+    $('visits').textContent = num(v); $('downs').textContent = num(d); $('rate').textContent = pct(d, v) + '%';
+    for (const id of ['visits-was', 'downs-was', 'rate-was']) $(id).textContent = '';
+    chart(pages, downs); $('board').hidden = false;
+    note('أجيب التفاصيل...');
+    const ask = async (what, set, limit = 12) => set.length ? (await get('stats/' + what, {...q, limit, include_paths: ids(set)}, mine)).stats : [];
+    const [seenIn, gotIn] = [await ask('locations', pages, 100), await ask('locations', downs, 100)], all = new Map();
+    for (const [set, k] of [[seenIn, 'v'], [gotIn, 'd']]) for (const r of set) { const id = (r.id || '').slice(0, 2); if (!all.has(id)) all.set(id, {id, name: id ? country(id, r.name) : 'غير معروف', v: 0, d: 0}); all.get(id)[k] += r.count; }
+    await drawWorld().catch(() => { world = null; });
+    if (mine !== turn) return;
+    lands = [...all.values()].filter(l => l.v || l.d).sort((a, b) => !a.id - !b.id || b.v - a.v || b.d - a.d); countries();
+    const known = r => ({...r, name: r.name || 'غير معروف'}), lime = 'var(--lime)', found = [];
+    const sizes = {phone: 'جوال', largephone: 'جوال كبير', tablet: 'تابلت', desktop: 'كمبيوتر', desktophd: 'كمبيوتر بشاشة كبيرة', unknown: 'غير معروف'};
+    for (const [title, what, dress] of [['من وين جوا', 'toprefs', r => ({...r, name: r.name || 'رابط مباشر أو غير معروف'})], ['حجم الشاشة', 'sizes', r => ({...r, name: sizes[r.id] || r.name || 'غير معروف'})], ['النظام', 'systems', known], ['المتصفح', 'browsers', known]]) found.push([title, (await ask(what, pages)).map(dress)]);
+    if (mine !== turn) return;
+    const tongues = new Map(); for (const h of pages) { const n = place(h.path); tongues.set(n, (tongues.get(n) || 0) + h.count); }
+    $('lists').replaceChildren();
+    for (const f of found) list(...f);
+    list('الصفحات', [...tongues].map(([name, count]) => ({name, count})).sort((a, b) => b.count - a.count).slice(0, 10));
+    list('التحميل حسب الإصدار', downs.map(h => ({name: h.path.slice(9), count: h.count})), lime);
+    if (days < 60) {   // the same number of days before these
+      const back = new Date(from); back.setDate(back.getDate() - days); const end = new Date(+to - (from - back));
+      const [p, g] = split((await get('stats/hits', {start: back.toISOString(), end: end.toISOString(), limit: 100}, mine)).hits), pv = count(p), pd = count(g), was = days === 1 ? 'أمس لنفس الوقت' : `${days === 7 ? 'السبعة أيام' : 'الثلاثين يوم'} قبلها`;
+      if (mine !== turn) return;
+      $('visits-was').textContent = `${was}: ${num(pv)}`; $('downs-was').textContent = `${was}: ${num(pd)}`; $('rate-was').textContent = `${was}: ${pct(pd, pv)}%`;
+    }
+    store('skipgc', 't');   // the counter leaves out visits from a browser with this mark: the owner's own
+    note('آخر تحديث ' + clock(t));
+    await loadLog(mine);
+  } catch (e) {
+    if (mine !== turn) return;
+    if (e.status === 401 || e.status === 403) { leave(); note('المفتاح ما اشتغل. تأكد إنك نسخته كامل، وإن عليه صلاحية Read statistics.', true); if (box() !== BOX) { store('roumix-box', null); store('roumix-old', null); door(); } }
+    else note($('board').hidden ? 'ما قدرت أجيب الأرقام بعد عدة محاولات. تأكد من النت، وإذا عندك مانع إعلانات (مثل Shields في Brave) طفّه لهذي الصفحة.' : 'ما قدرت أكمل التحديث، فبعض الأرقام اللي تشوفها قديمة. اضغط حدّث الأرقام بعد شوي.', true);
+  }
+}
+
+// ---------- The door ----------
+const slug = location.pathname.split('/').filter(Boolean).join('/'), text = new TextEncoder();
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let renew = false;   // he is putting in a new key
+const box = () => renew ? null : BOX && store('roumix-old') !== BOX ? BOX : store('roumix-box') || BOX;
+const tab = v => { try { return v === undefined ? sessionStorage.getItem('roumix-key') : v === null ? sessionStorage.removeItem('roumix-key') : sessionStorage.setItem('roumix-key', v); } catch { return null; } };
+async function lockKey(salt) {
+  const name = $('user').value.trim().toLowerCase().normalize('NFKC'), pass = $('pass').value.normalize('NFKC');
+  const base = await crypto.subtle.importKey('raw', text.encode(JSON.stringify([slug, name, pass])), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+function shareLock() { const b = box(); $('share').hidden = !b || b === BOX; $('lock').textContent = b === BOX ? '' : b || ''; }
+function door() {
+  const first = !box();
+  $('first').hidden = $('keyrow').hidden = !first; $('key').required = first;
+  $('askhead').textContent = first ? 'جهّز دخولك' : 'دخول اللوحة'; $('enter').textContent = first ? 'احفظ وادخل' : 'ادخل';
+  $('pass').autocomplete = first ? 'new-password' : 'current-password';
+}
+function leave() { turn++; key = null; tab(null); visits = []; logAt = 0; $('log').replaceChildren(); store('roumix-export', null); $('lists').replaceChildren(); $('pass').value = ''; note(''); door(); load(); }
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const first = !box(), pass = $('pass').value;
+  if (first && pass.length < 10) { note('خلّ كلمة المرور 10 حروف أو أكثر.', true); return; }
+  $('enter').disabled = true; note('لحظة...');
+  try {
+    if (first) {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), value = $('key').value.trim();
+      store('roumix-box', [salt, iv, await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await lockKey(salt), text.encode(value))].map(b64).join('.'));
+      if (BOX) store('roumix-old', BOX);   // until the new lock is in this file, this browser prefers its own
+      renew = false; key = value;
+    } else {
+      const [salt, iv, data] = box().split('.').map(raw);
+      key = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv}, await lockKey(salt), data));
+    }
+    tab(key); $('pass').value = $('key').value = '';
+    shareLock();
+    await load();
+  } catch { key = null; note('الاسم أو كلمة المرور غلط.', true); }
+  $('enter').disabled = false;
+});
+$('days').addEventListener('click', e => { if (e.target.dataset.d) { days = +e.target.dataset.d; store('roumix-stats-days', days); load(); } });
+$('again').addEventListener('click', load);
+$('newkey').addEventListener('click', () => { renew = true; leave(); });
+const choose = e => { const c = e.target.closest('[data-c]')?.dataset.c; if (c !== undefined && lands.some(l => l.id === c)) { chosen = c; countries(); return true; } };
+$('map').addEventListener('click', choose);
+$('rank').addEventListener('click', e => { if (choose(e)) $('rank').querySelector(`[data-c="${chosen}"]`).focus({preventScroll: true}); });
+$('all').addEventListener('click', () => { allLands = !allLands; countries(); });
+$('older').addEventListener('click', () => { seen += 25; drawLog(); });
+$('only').addEventListener('click', e => { if (e.target.dataset.o === undefined) return; only = e.target.dataset.o; for (const b of $('only').children) b.setAttribute('aria-pressed', b === e.target); drawLog(); });
+new ResizeObserver(() => pins()).observe($('map'));
+$('out').addEventListener('click', leave);
+setInterval(() => { if (key && !document.hidden) load(); }, 300000);
+crypto.subtle?.digest('SHA-256', text.encode('roumix-board:' + slug)).then(d => {
+  if ([...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('') !== HOME) return;   // just a wrong address
+  $('lost').hidden = true; $('name').textContent = document.title = 'زوار Roumix';
+  key = box() ? tab() : null; shareLock();
+  door(); load();
+});
+}
+</script>
+</body>
+</html>

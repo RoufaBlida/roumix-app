@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roumix</title>
+<meta name="description" content="Roumix: play TV and phone audio through your Windows PC. شغّل صوت التلفاز والهاتف على الكمبيوتر. Le son de la télé et du téléphone sur votre PC.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="ar" href="https://roumix.com/ar/">
+<link rel="alternate" hreflang="en" href="https://roumix.com/en/">
+<link rel="alternate" hreflang="fr" href="https://roumix.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://roumix.com/">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<script>
+/* Goes to the page in the visitor's language: the one chosen before, or the browser's */
+{ let l; try { l = localStorage.getItem('roumix-lang'); sessionStorage.setItem('from', document.referrer); } catch {}
+  const all = ['ar', 'en', 'fr'];
+  if (!all.includes(l)) l = (navigator.languages || []).map(x => x.slice(0, 2)).find(x => all.includes(x)) || 'en';
+  location.replace('/' + l + '/' + location.search + location.hash); }
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;background:#0b0f14;color:#f2f5f8;font:20px/1.6 system-ui}a{color:#b8f23a}</style>
+</head>
+<body><h1>Roumix</h1><a href="/ar/" lang="ar" dir="rtl">عربي</a><a href="/en/">English</a><a href="/fr/" lang="fr">Français</a></body>
+</html>
